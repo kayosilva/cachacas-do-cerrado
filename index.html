@@ -17,10 +17,9 @@ main{width:100%;max-width:420px;padding:20px 22px 32px;text-align:center}
 h1{font:italic 400 38px/1.1 Corm,serif;color:#EBC15A}
 .rec{margin:10px 0 20px;font-size:14px;color:#CFD8CC}
 .rec b{display:block;font-size:17px;font-weight:600;color:#F8F5EC}
-button,.bt{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:14px;border-radius:14px;border:1.5px solid #EBC15A;font:600 18px/1.3 Mont,sans-serif;text-decoration:none;cursor:pointer}
+button{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:14px;border-radius:14px;border:1.5px solid #EBC15A;font:600 18px/1.3 Mont,sans-serif;text-decoration:none;cursor:pointer}
 #copiar{background:#EBC15A;color:#0B2A12}
 #copiar.ok{background:#F8F5EC;border-color:#F8F5EC}
-#carteira{background:transparent;color:#EBC15A;font-size:16px;margin-top:12px}
 :focus-visible{outline:3px solid #F8F5EC;outline-offset:3px}
 ol{list-style:none;padding:0;margin:20px 0;text-align:left;counter-reset:n}
 li{counter-increment:n;display:flex;gap:12px;align-items:center;padding:7px 0}
@@ -41,8 +40,6 @@ footer{margin-top:18px;font-size:14px}footer a{color:#CFD8CC;display:inline-bloc
 <p class="rec">Quem recebe<b>Danielle dos Santos Alves Duarte</b></p>
 <button id="copiar" type="button">Copiar código Pix</button>
 <p id="aviso" class="nota" role="status" aria-live="polite"></p>
-<a id="carteira" class="bt" href="#" hidden>Pagar com a Carteira do Google</a>
-<p id="semcarteira" class="nota" hidden>A Carteira do Google não abriu neste celular. Use o botão “Copiar código Pix”.</p>
 <ol>
 <li>Copie o código Pix</li>
 <li>Abra o app do seu banco</li>
@@ -61,9 +58,6 @@ b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(PIX);ok
 clearTimeout(tm);
 if(ok){b.textContent='Código copiado';b.classList.add('ok');a.textContent='Agora abra o app do seu banco.';tm=setTimeout(()=>{b.textContent='Copiar código Pix';b.classList.remove('ok')},6000)}
 else{$('mais').open=true;a.textContent='Não deu para copiar sozinho. Segure o dedo no código abaixo e toque em Copiar.';$('cod').scrollIntoView({block:'center'})}};
-if(/Android/i.test(navigator.userAgent)){const v=location.href.split('#')[0]+'#sem-carteira';$('carteira').href="intent://cachacasdocerrado?qr=00020126580014br.gov.bcb.pix013605766afa-4836-4ec3-b600-4dcdd4d771a45204000053039865802BR5925Danielle%20Dos%20Santos%20Alves6014RIO%20DE%20JANEIRO62070503%2A%2A%2A63046DDF"+'#Intent;scheme=pix;S.browser_fallback_url='+encodeURIComponent(v)+';end';$('carteira').hidden=false}
-function volta(){if(location.hash==='#sem-carteira')$('semcarteira').hidden=false}
-addEventListener('hashchange',volta);volta();
 </script>
 </body>
 </html>
